@@ -1,9 +1,92 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 const year = document.querySelector("#current-year");
+const contactForm = document.querySelector(".contact-form");
+const contactPopup = document.querySelector("#contact-popup");
 
 if (year) {
   year.textContent = new Date().getFullYear();
+}
+
+if (contactForm instanceof HTMLFormElement && contactPopup instanceof HTMLElement) {
+  const popupMessage = contactPopup.querySelector("strong");
+  const popupDescription = contactPopup.querySelector("p");
+  const popupIcon = contactPopup.querySelector(".form-popup-icon");
+  const popupClose = contactPopup.querySelector("button");
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const replyToField = contactForm.querySelector('input[name="_replyto"]');
+  const senderEmailField = contactForm.querySelector('input[name="email"]');
+  let popupTimer = 0;
+  let isSubmitting = false;
+
+  const closePopup = () => {
+    contactPopup.classList.remove("is-visible");
+    contactPopup.setAttribute("aria-hidden", "true");
+  };
+
+  const showPopup = (success, message, description) => {
+    window.clearTimeout(popupTimer);
+    contactPopup.classList.toggle("is-error", !success);
+    contactPopup.classList.add("is-visible");
+    contactPopup.setAttribute("aria-hidden", "false");
+    if (popupMessage) popupMessage.textContent = message;
+    if (popupDescription) popupDescription.textContent = description;
+    if (popupIcon) popupIcon.textContent = success ? "✓" : "!";
+    popupTimer = window.setTimeout(closePopup, 5000);
+  };
+
+  popupClose?.addEventListener("click", closePopup);
+
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(submitButton instanceof HTMLButtonElement) || isSubmitting) return;
+
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+
+    if (replyToField instanceof HTMLInputElement && senderEmailField instanceof HTMLInputElement) {
+      replyToField.value = senderEmailField.value.trim();
+    }
+
+    isSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    contactForm.setAttribute("aria-busy", "true");
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result || (result.success !== true && result.success !== "true")) {
+        throw new Error(
+          result?.message || "The form service rejected the submission. Please try again."
+        );
+      }
+
+      contactForm.reset();
+      showPopup(
+        true,
+        "Message sent successfully",
+        "Your message has been delivered to Vedika’s email."
+      );
+    } catch (error) {
+      const description = error instanceof Error
+        ? error.message
+        : "Please try again or email Vedika directly.";
+      showPopup(false, "Message not sent", description);
+    } finally {
+      isSubmitting = false;
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send message <span aria-hidden="true">↗</span>';
+      contactForm.removeAttribute("aria-busy");
+    }
+  });
 }
 
 if (menuToggle && navigation) {

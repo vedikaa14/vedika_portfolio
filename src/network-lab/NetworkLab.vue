@@ -122,7 +122,7 @@ const terminalPrompt = computed(() => {
   return `${name}${cliContext.value.mode === "privileged" ? "#" : ">"}`;
 });
 
-const STORAGE_KEY = "amin-network-lab-state-v1";
+const STORAGE_KEY = "vedika-network-lab-state-v1";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -578,9 +578,9 @@ onBeforeUnmount(() => {
       <small>The lab will be ready as soon as your screen is landscape.</small>
     </section>
     <header class="lab-header">
-      <a class="lab-brand" href="/" aria-label="Return to Amin Nepali's portfolio">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">amin<span>nepali</span><small>NETWORK LAB</small></span>
+      <a class="lab-brand" href="/" aria-label="Return to Vedika Pailwan's portfolio">
+        <span class="brand-mark">V</span>
+        <span class="brand-name">vedika<span>pailwan</span><small>NETWORK LAB</small></span>
       </a>
       <div class="header-status" :class="{ offline: !isOnline }">
         <i></i>{{ isOnline ? "SIMULATION MODE" : "OFFLINE MODE" }}
