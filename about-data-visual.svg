@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 520" role="img" aria-labelledby="title description">
+  <title id="title">Cloud data platform illustration</title>
+  <desc id="description">A three-dimensional isometric data platform with cloud, database, and analytics elements.</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24303b"/>
+      <stop offset="1" stop-color="#0d141b"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c3f76a"/>
+      <stop offset="1" stop-color="#8abf46"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#526674"/>
+      <stop offset="1" stop-color="#1a2530"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".42"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="core" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#efffc7"/>
+      <stop offset=".25" stop-color="#c3f76a"/>
+      <stop offset="1" stop-color="#5d782f"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .float-one { animation: float-one 4.8s ease-in-out infinite; }
+    .float-two { animation: float-two 5.6s ease-in-out infinite; }
+    .float-three { animation: float-three 6.2s ease-in-out infinite; }
+    .spin-ring { transform-origin: 310px 260px; animation: spin-ring 18s linear infinite; }
+    .pulse-core { transform-origin: 310px 188px; animation: pulse-core 2.8s ease-in-out infinite; }
+    .flow { stroke-dasharray: 10 9; animation: flow 1.6s linear infinite; }
+    .scan { animation: scan 4.4s ease-in-out infinite; }
+    @keyframes float-one { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+    @keyframes float-two { 0%,100% { transform: translateY(0) } 50% { transform: translateY(12px) } }
+    @keyframes float-three { 0%,100% { transform: translate(0) } 50% { transform: translate(8px,-9px) } }
+    @keyframes spin-ring { to { transform: rotate(360deg) } }
+    @keyframes pulse-core { 0%,100% { opacity:.75; transform:scale(.94) } 50% { opacity:1; transform:scale(1.08) } }
+    @keyframes flow { to { stroke-dashoffset:-38 } }
+    @keyframes scan { 0%,100% { transform:translateY(-55px); opacity:0 } 25%,75% { opacity:.55 } 50% { transform:translateY(250px); opacity:.15 } }
+  </style>
+  <g class="spin-ring" fill="none" stroke="#c3f76a" stroke-opacity=".16">
+    <ellipse cx="310" cy="260" rx="245" ry="116"/>
+    <ellipse cx="310" cy="260" rx="202" ry="88" transform="rotate(28 310 260)"/>
+  </g>
+  <g class="scan" fill="none" stroke="#c3f76a" stroke-width="2" opacity=".2">
+    <path d="M80 120H540"/>
+    <path d="M90 126H530" stroke-opacity=".35"/>
+  </g>
+  <g opacity=".16" fill="none" stroke="#c3f76a">
+    <path d="M50 412 310 262 570 412"/>
+    <path d="M50 452 310 302 570 452"/>
+    <path d="M120 475 310 365 500 475"/>
+  </g>
+  <g class="float-one" filter="url(#shadow)">
+    <path d="M310 138 506 251 310 364 114 251Z" fill="url(#base)" stroke="#5d7182" stroke-width="2"/>
+    <path d="M310 138 506 251 310 364 114 251Z" fill="none" stroke="#c3f76a" stroke-opacity=".32" stroke-width="2"/>
+    <path d="M310 364 506 251v95L310 459Z" fill="#16212b" stroke="#354654" stroke-width="2"/>
+    <path d="M310 364 114 251v95l196 113Z" fill="#101921" stroke="#354654" stroke-width="2"/>
+    <path d="M310 138 506 251 310 364 114 251Z" fill="none" stroke="#c3f76a" stroke-opacity=".55" stroke-width="2"/>
+  </g>
+  <g class="float-two" filter="url(#shadow)">
+    <path d="M220 188 310 136 400 188 310 240Z" fill="url(#top)" stroke="#d9ff9a" stroke-width="2"/>
+    <path d="M220 188 310 240v72l-90-52Z" fill="#627e32" stroke="#9fc45f" stroke-width="2"/>
+    <path d="M310 240 400 188v72l-90 52Z" fill="#455c29" stroke="#9fc45f" stroke-width="2"/>
+    <path d="M250 188 310 153 370 188 310 223Z" fill="#d9ff9a" opacity=".9"/>
+  </g>
+  <g class="float-three" filter="url(#shadow)">
+    <path d="M152 281 214 245 276 281 214 317Z" fill="#8497a5" stroke="#bac6cf" stroke-width="2"/>
+    <path d="M152 281 214 317v53l-62-36Z" fill="#394b58" stroke="#657886" stroke-width="2"/>
+    <path d="M214 317 276 281v53l-62 36Z" fill="#263845" stroke="#657886" stroke-width="2"/>
+    <ellipse cx="214" cy="281" rx="32" ry="18" fill="#d9e1e6"/>
+    <ellipse cx="214" cy="281" rx="22" ry="12" fill="#18242d"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M344 281 406 245 468 281 406 317Z" fill="#8497a5" stroke="#bac6cf" stroke-width="2"/>
+    <path d="M344 281 406 317v53l-62-36Z" fill="#394b58" stroke="#657886" stroke-width="2"/>
+    <path d="M406 317 468 281v53l-62 36Z" fill="#263845" stroke="#657886" stroke-width="2"/>
+    <path d="M370 282 406 261 442 282 406 303Z" fill="#c3f76a"/>
+    <path d="M382 282 406 268 430 282 406 296Z" fill="#2a383f"/>
+  </g>
+  <g class="flow" fill="none" stroke="#c3f76a" stroke-width="3" stroke-linecap="round">
+    <path d="M310 240v-42"/>
+    <path d="M214 281 310 240"/>
+    <path d="M406 281 310 240"/>
+  </g>
+  <g fill="#c3f76a">
+    <circle cx="310" cy="240" r="5"/>
+    <circle cx="214" cy="281" r="5"/>
+    <circle cx="406" cy="281" r="5"/>
+  </g>
+  <g class="pulse-core" filter="url(#glow)">
+    <circle cx="310" cy="188" r="17" fill="url(#core)" opacity=".38"/>
+    <circle cx="310" cy="188" r="7" fill="#efffc7"/>
+  </g>
+  <g fill="#c3f76a" opacity=".8">
+    <circle cx="92" cy="188" r="4"/>
+    <circle cx="526" cy="176" r="4"/>
+    <circle cx="94" cy="348" r="3"/>
+    <circle cx="530" cy="356" r="3"/>
+  </g>
+</svg>
